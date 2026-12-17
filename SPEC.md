@@ -12,13 +12,15 @@ Project every NBA team's final 2026–27 regular-season win total. Start from ea
 |---|---|---|---|
 | Current player RAPM (O, D, total, possessions, SE) | **OpenRAPM** (Nathan Walker, openrapm.com) | **You export the CSV by hand** into `data/openrapm/`. The pipeline uses the newest file that contains season 2027. Neither Claude nor the pipeline ever reads openrapm.com, because the site bars AI agents and scraping. | About 1–2× a week, by you |
 | Past seasons of RAPM (priors, backtest) | `openrapm_ratings_all_seasons.csv` (already in the folder) | Local file | Static |
-| Schedule, results, Cup final | NBA public CDN JSON (league schedule file and daily scoreboards) | `httr2` | Daily |
-| Box scores (games played, minutes, team possessions) | NBA CDN box-score JSON | `httr2` | Daily, only new games |
-| Rosters and positions | NBA stats via `hoopR` (runs locally, so cloud blocking doesn't apply) | `hoopR` | Daily |
-| Injuries | ESPN public injuries JSON, plus your hand-edited `data/overrides.csv` | `httr2` | Daily |
-| Past results (backtest) | NBA stats via `hoopR` | `hoopR` | Once, then cached |
+| Schedule, results, Cup final | ESPN public site API (all 30 team schedules, combined) | `httr2` | Daily |
+| Box scores (games played, minutes, team possessions) | ESPN game summaries | `httr2` | Daily, new games only (cached forever) |
+| Rosters and positions | ESPN team rosters | `httr2` | Daily |
+| Injuries | ESPN injury report (status and expected return date), plus your `data/overrides.csv` | `httr2` | Daily |
+| Past results (backtest) | ESPN team schedules for past seasons | `httr2` | Once, then cached |
 
-Exact endpoints are checked in Stage 1. If any one fails, a fallback is documented in the code.
+*Changed in Stage 1:* NBA.com's CDN and stats sites refuse plain automated requests (HTTP 403). We don't disguise requests to get past a refusal, so all NBA data comes from ESPN's public JSON, which serves normal requests. ESPN and OpenRAPM players are linked by name, with `data/player_id_map.csv` for manual fixes.
+
+Every source keeps a cached "last good" copy that is used if a download fails.
 
 **Credit and terms:** "Player ratings: OpenRAPM by Nathan Walker (openrapm.com)" appears in the dashboard footer, the About page and the README. Raw OpenRAPM CSVs are **git-ignored** and never published. Only derived outputs are. You'll read `LICENSE-RATINGS.md` at github.com/bbstats/openrapm before the repo goes public.
 
