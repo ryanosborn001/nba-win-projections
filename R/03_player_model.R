@@ -179,6 +179,7 @@ avail_on <- function(av, game_date, is_next) {
 # ---------------------------------------------------------- expected shares ---
 # share_i = role_i x availability_i, rescaled to sum to 5, nobody above `cap`
 normalise_shares <- function(x, total = 5, cap = CFG$max_on_court_share) {
+  x[is.na(x)] <- 0
   if (sum(x) <= 0) return(x)
   for (it in 1:20) {
     free <- x < cap - 1e-9

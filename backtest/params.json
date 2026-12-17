@@ -1,0 +1,47 @@
+{
+  "fitted_at": "2026-12-18 05:08",
+  "seasons": [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026],
+  "ridge_penalty": 16,
+  "by_cutoff": [
+    {
+      "cutoff": "nov",
+      "n_games": 12.5,
+      "a": 0.369532,
+      "b": 0.984246
+    },
+    {
+      "cutoff": "dec",
+      "n_games": 26,
+      "a": 0.233071,
+      "b": 0.983904
+    },
+    {
+      "cutoff": "jan",
+      "n_games": 40.5,
+      "a": 0.198273,
+      "b": 1.070484
+    }
+  ],
+  "hca": 1.682582,
+  "hca_all_seasons_older": 2.279177,
+  "b2b": -2.108709,
+  "rested": 0.261938,
+  "sigma": 13.767925,
+  "tau": [
+    {
+      "cutoff": "nov",
+      "tau": 3.054341
+    },
+    {
+      "cutoff": "dec",
+      "tau": 2.946406
+    },
+    {
+      "cutoff": "jan",
+      "tau": 3.024285
+    }
+  ],
+  "points_per_win": 34.684372,
+  "prior_k_possessions": 800,
+  "note": "a and b were fitted with previous-season RAPM as the player input (no leakage); production uses current-season-weighted RAPM."
+}

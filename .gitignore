@@ -12,3 +12,4 @@ renv/library/
 renv/staging/
 # OS
 .DS_Store
+backtest/results/backtest_detail.rds
