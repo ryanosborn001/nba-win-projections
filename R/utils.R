@@ -113,6 +113,11 @@ norm_name <- function(x) {
   gsub("\\s+", " ", trimws(x))
 }
 
+# ---------- dates ----------
+# NBA game dates are US Eastern. "Today" must be the US date, not Melbourne's
+# (Melbourne is 16 hours ahead, so its date is usually a day later).
+today_us <- function() as.Date(format(Sys.time(), tz = "America/New_York"))
+
 # ---------- misc ----------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
 num <- function(x) suppressWarnings(as.numeric(x))

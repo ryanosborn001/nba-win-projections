@@ -4,14 +4,16 @@
 source("R/utils.R")
 source("R/01_fetch_data.R")
 source("R/02_load_openrapm.R")
+source("R/03_player_model.R")
 
 main <- function() {
   log_msg("=== NBA win projections: pipeline start ===")
   fetched <- run_fetch()
   rapm    <- run_load_openrapm(fetched)
+  players <- run_player_model(fetched, rapm)
   log_msg(sprintf("=== done in %.0f s; %d data warning(s) ===",
                   as.numeric(difftime(Sys.time(), RUN$started, units = "secs")), length(RUN$warnings)))
-  invisible(list(fetched = fetched, rapm = rapm))
+  invisible(list(fetched = fetched, rapm = rapm, players = players))
 }
 
 if (sys.nframe() == 0) {

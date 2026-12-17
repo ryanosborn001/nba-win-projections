@@ -60,7 +60,8 @@ fetch_schedule <- function(season = CFG$season) {
 }
 
 # --------------------------------------------------------------- box scores ---
-# Parsed once per completed game and kept forever in data/cache/box/<id>.rds
+# Parsed once per completed game and kept forever in data/cache/box_v2/<id>.rds
+# (v2 adds the did-not-play reason: "COACH'S DECISION" vs an injury/illness)
 parse_box <- function(js, game_id) {
   bs <- js$boxscore
   pl <- rbindlist(lapply(bs$players, function(tp) {
@@ -72,6 +73,7 @@ parse_box <- function(js, game_id) {
       mins <- if (length(s) && "MIN" %in% lab) num(s[match("MIN", lab)]) else NA_real_
       data.table(game_id = game_id, tm = tm, espn_id = a$athlete$id, player = a$athlete$displayName,
                  starter = isTRUE(a$starter), dnp = isTRUE(a$didNotPlay),
+                 dnp_reason = a$reason %||% NA_character_,
                  min = ifelse(is.na(mins), 0, mins))
     }))
   }))
@@ -95,7 +97,7 @@ parse_box <- function(js, game_id) {
 }
 
 fetch_boxscores <- function(games) {
-  dir <- file.path(CFG$paths$cache_dir, "box"); dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  dir <- file.path(CFG$paths$cache_dir, "box_v2"); dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   done <- games[completed == TRUE, game_id]
   have <- sub("\\.rds$", "", list.files(dir, pattern = "\\.rds$"))
   todo <- setdiff(done, have)
