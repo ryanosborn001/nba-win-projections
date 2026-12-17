@@ -1,0 +1,14 @@
+# OpenRAPM exports: credit-only licence, never redistributed
+data/openrapm/
+# raw pulls and logs
+data/cache/
+logs/
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/staging/
+# OS
+.DS_Store

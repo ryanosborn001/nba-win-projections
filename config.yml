@@ -1,0 +1,20 @@
+# NBA rest-of-season projection: settings (see SPEC.md)
+default:
+  season: 2027                 # OpenRAPM season label for 2026-27
+  season_label: "2026-27"
+  timezone: "Australia/Melbourne"
+  n_sims: 10000
+  prior_k_possessions: 800     # weight of last season's RAPM (tuned in backtest)
+  min_current_weight: 0.60     # this season's minimum weight for rotation players
+  rookie_shrink_possessions: 250
+  min_games_for_role: 5
+  max_on_court_share: 0.95
+  rapm_stale_days: 4
+  backtest_seasons: [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  paths:
+    openrapm_dir: "data/openrapm"
+    cache_dir: "data/cache"
+    snapshot_dir: "data/snapshots"
+    overrides: "data/overrides.csv"
+    site_dir: "docs"
+    log_dir: "logs"
