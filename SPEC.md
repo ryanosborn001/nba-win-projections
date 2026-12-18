@@ -80,6 +80,8 @@ All ratings are points per 100 possessions. Offence (O) and defence (D) are hand
 
 Static Quarto site (`reactable` tables, small charts) on GitHub Pages from `docs/`.
 
+*Changed in Stage 5:* built as a plain static site (HTML, CSS and vanilla JavaScript in `dashboard/site/`, with every number in `docs/data.js` written by `R/08_build_dashboard.R`) instead of Quarto. It keeps the approved design preview exactly, needs no extra tools for the daily run, and loads fast. Extra page: a player card at `#/player/<id>`. Team ratings are shown in points per game (not per 100 possessions), and the team page adds the team's actual point margin so far.
+
 **Style:** inspired by Letterboxd's interaction patterns, not its look or branding. Light, neutral and accessible: off-white background, warm-grey text, one neutral accent, team colours only as small accents. High contrast and colourblind-safe, clean sans-serif, mobile-friendly. **No logos or trademarked images.** Plain-English labels, with ⓘ tooltips and "How is this calculated?" panels opened on demand.
 
 - **Top nav:** League · Teams · Players · About, with player/team search always visible.
@@ -117,7 +119,7 @@ NBA Wins model/
 ├── backtest/
 │   ├── fit_parameters.R      # λ, w, HCA, rest, σ, k, uncertainty, PPW
 │   └── validation_report.qmd
-├── dashboard/                # Quarto source (index, team, player, about, CSS)
+├── dashboard/site/           # site source (index.html, styles.css, app.js); mockup/ = Stage 0 preview
 ├── data/
 │   ├── openrapm/             # your CSV exports (git-ignored)
 │   ├── cache/                # last-good raw pulls (git-ignored)

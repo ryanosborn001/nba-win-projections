@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Win Projections 2026–27</title>
+  <meta name="description" content="Projected final records, playoff odds and player wins added for the 2026–27 NBA season, updated daily.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/league">NBA Win Projections <span>2026–27</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/league" data-route="league">League</a>
+        <a href="#/team/SAS" data-route="team">Teams</a>
+        <a href="#/players" data-route="players">Players</a>
+        <a href="#/about" data-route="about">About</a>
+      </nav>
+      <div class="search" role="search">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        <label class="sr-only" for="q">Search teams or players</label>
+        <input id="q" type="search" placeholder="Search teams or players" autocomplete="off">
+        <div class="search-results" id="results" role="listbox"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer>
+    Player ratings: <a href="https://openrapm.com" rel="noopener">OpenRAPM</a> by Nathan Walker.
+    Schedule, results, box scores, rosters and injuries: ESPN public data. A personal, non-commercial project; not affiliated with the NBA, ESPN, OpenRAPM or any team. <span id="foot-updated"></span>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Main (mobile)">
+    <a href="#/league" data-route="league">League</a>
+    <a href="#/team/SAS" data-route="team">Teams</a>
+    <a href="#/players" data-route="players">Players</a>
+    <a href="#/about" data-route="about">About</a>
+  </nav>
+
+  <div class="tip" id="tip" role="tooltip"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
