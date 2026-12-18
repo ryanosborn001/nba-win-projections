@@ -2,6 +2,8 @@
 
 Projected final records, playoff/play-in/seed odds and player **wins added** for every NBA team, rebuilt every evening.
 
+**Live dashboard: [ryanosborn001.github.io/nba-win-projections](https://ryanosborn001.github.io/nba-win-projections/)**
+
 The model starts from each team's **real record** and simulates only the games still to be played, 10,000 times. Team strength blends two views:
 
 - **players:** [OpenRAPM](https://openrapm.com) impact ratings, weighted by how much each player plays *when he's available*;
@@ -140,3 +142,5 @@ SPEC.md                 the full design spec
 - **Player impact ratings: [OpenRAPM](https://openrapm.com) by Nathan Walker.** This project reads CSVs exported by hand from the site; it does not scrape it or redistribute its files.
 - NBA schedule, results, box scores, rosters and injury reports: ESPN's public data.
 - No team logos or trademarks are used.
+
+Code: MIT licence (see `LICENSE`). The ratings and NBA data remain subject to their owners' terms.
