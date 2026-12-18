@@ -18,3 +18,7 @@ default:
     overrides: "data/overrides.csv"
     site_dir: "docs"
     log_dir: "logs"
+  # publishing: when true, each run commits docs/ and data/snapshots/ and pushes to GitHub.
+  # Off until the GitHub repository is set up (Stage 7).
+  publish: false
+  keep_logs: 60                # run logs kept in logs/

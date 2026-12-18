@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily NBA projections at 21:00 local time (Melbourne). If the Mac is asleep at 21:00,
+     launchd runs it once when the Mac wakes. Template: scripts/install_schedule.sh fills in __PROJECT__ and installs it. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.nbawins.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>__PROJECT__/scripts/run_daily.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/com.nbawins.daily.out</string>
+  <key>StandardErrorPath</key><string>/tmp/com.nbawins.daily.err</string>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

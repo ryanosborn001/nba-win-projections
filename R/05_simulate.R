@@ -187,11 +187,17 @@ run_simulation <- function(fetched, players, teams, n_sims = CFG$n_sims, today =
               team_dates = fs$team_dates, player_dates = fs$player_dates)
   save_rds(out, "simulation")
 
-  # daily snapshot for the trend charts (one file per US date; a rerun replaces it)
-  dir.create(CFG$paths$snapshot_dir, showWarnings = FALSE, recursive = TRUE)
-  snap <- merge(proj, teams[, .(tm, team_off, team_def, team_net)], by = "tm")[, date := today]
-  fwrite(snap, file.path(CFG$paths$snapshot_dir, sprintf("%s.csv", today)))
-  log_msg(sprintf("Simulation: %d seasons x %d remaining games | game sigma %.2f, team tau %.2f-%.2f | snapshot %s",
-                  n_sims, G, sig_g, min(tau_tm), max(tau_tm), today))
+  log_msg(sprintf("Simulation: %d seasons x %d remaining games | game sigma %.2f, team tau %.2f-%.2f",
+                  n_sims, G, sig_g, min(tau_tm), max(tau_tm)))
   invisible(out)
+}
+
+# daily snapshot for the trend charts (one file per US date; a rerun replaces it).
+# Written only after the checks pass.
+write_snapshot <- function(sim, teams) {
+  dir.create(CFG$paths$snapshot_dir, showWarnings = FALSE, recursive = TRUE)
+  snap <- merge(sim$proj, teams[, .(tm, team_off, team_def, team_net)], by = "tm")[, date := sim$date]
+  f <- file.path(CFG$paths$snapshot_dir, sprintf("%s.csv", sim$date))
+  fwrite(snap, f)
+  log_msg("Snapshot: ", f)
 }
