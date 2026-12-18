@@ -13,3 +13,7 @@ renv/staging/
 # OS
 .DS_Store
 backtest/results/backtest_detail.rds
+
+# local-only: design-preview data holds raw OpenRAPM values; editor/preview config
+dashboard/mockup/mock_data.js
+.claude/
