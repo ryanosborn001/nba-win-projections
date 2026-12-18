@@ -19,6 +19,6 @@ default:
     site_dir: "docs"
     log_dir: "logs"
   # publishing: when true, each run commits docs/ and data/snapshots/ and pushes to GitHub.
-  # Off until the GitHub repository is set up (Stage 7).
-  publish: false
+  # Repo: github.com/ryanosborn001/nba-win-projections (GitHub Pages from docs/).
+  publish: true
   keep_logs: 60                # run logs kept in logs/
